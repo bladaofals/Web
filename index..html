@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indah's Joki Web - Template PPT Estetik</title>
+    <style>
+        /* Desain Warna & Tema (Pink & Pastel Pastel Soft) */
+        :root {
+            --primary-pink: #ffb7b2;
+            --dark-pink: #e5989b;
+            --soft-cream: #fff3e3;
+            --text-color: #5d4037;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-cream);
+            color: var(--text-color);
+        }
+
+        /* Navbar */
+        nav {
+            background-color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-logo span {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--dark-pink);
+        }
+
+        .auth-btn {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            background-color: #b56576;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+        }
+
+        .hero h3 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #6d6875;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            color: #6d6875;
+        }
+
+        /* Template Grid */
+        .catalog {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .catalog h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-pink);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background-color: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .card-price {
+            font-weight: bold;
+            color: var(--dark-pink);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--primary-pink);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: var(--dark-pink);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            margin-top: 50px;
+            color: #b56576;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">
+            <img src="1000145805.jpg" alt="Logo Indah's Joki">
+            <span>Indah's Joki</span>
+        </div>
+        <div>
+            <!-- Tombol Login/Logout -->
+            <button id="authBtn" class="auth-btn" onclick="toggleAuth()">Login</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <img src="1000145805.jpg" alt="Logo Indah's Joki" class="hero-logo">
+        <h1 id="welcomeText">✨ Selamat Datang di Indah's Joki Web ✨</h1>
+        <h3>Wujudkan Presentasi yang Lebih Menarik dan Profesional</h3>
+        <p>
+            Jelajahi berbagai pilihan template PowerPoint dengan desain modern, estetik, dan siap digunakan untuk seminar proposal, sidang skripsi, tugas kuliah, laporan penelitian, maupun kebutuhan presentasi lainnya.
+        </p>
+        <p style="font-weight: bold; color: var(--dark-pink);">
+            Pilih template favorit Anda dan mulai presentasi dengan percaya diri! 🚀🌷
+        </p>
+    </header>
+
+    <!-- KATALOG PRODUK -->
+    <main class="catalog">
+        <h2>🌸 Katalog Template PPT Estetik 🌸</h2>
+        <div class="grid">
+            
+            <!-- Template 1 -->
+            <div class="card">
+                <div class="card-img">Template Seminar Proposal</div>
+                <div class="card-body">
+                    <div class="card-title">PPT Sempro Pastel Elegan</div>
+                    <div class="card-price">Rp 25.000</div>
+                    <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="order-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Template 2 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #cbd5e1; color: #475569;">Template Skripsi</div>
+                <div class="card-body">
+                    <div class="card-title">PPT Sidang Skripsi Minimalis</div>
+                    <div class="card-price">Rp 30.000</div>
+                    <a href="https://wa.me/<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indah's Joki Web - Template PPT Estetik</title>
+    <style>
+        /* Desain Warna & Tema (Pink & Pastel Pastel Soft) */
+        :root {
+            --primary-pink: #ffb7b2;
+            --dark-pink: #e5989b;
+            --soft-cream: #fff3e3;
+            --text-color: #5d4037;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-cream);
+            color: var(--text-color);
+        }
+
+        /* Navbar */
+        nav {
+            background-color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-logo span {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--dark-pink);
+        }
+
+        .auth-btn {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            background-color: #b56576;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+        }
+
+        .hero h3 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #6d6875;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            color: #6d6875;
+        }
+
+        /* Template Grid */
+        .catalog {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .catalog h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-pink);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background-color: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .card-price {
+            font-weight: bold;
+            color: var(--dark-pink);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--primary-pink);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: var(--dark-pink);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            margin-top: 50px;
+            color: #b56576;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">
+            <img src="1000145805.jpg" alt="Logo Indah's Joki">
+            <span>Indah's Joki</span>
+        </div>
+        <div>
+            <!-- Tombol Login/Logout -->
+            <button id="authBtn" class="auth-btn" onclick="toggleAuth()">Login</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <img src="1000145805.jpg" alt="Logo Indah's Joki" class="hero-logo">
+        <h1 id="welcomeText">✨ Selamat Datang di Indah's Joki Web ✨</h1>
+        <h3>Wujudkan Presentasi yang Lebih Menarik dan Profesional</h3>
+        <p>
+            Jelajahi berbagai pilihan template PowerPoint dengan desain modern, estetik, dan siap digunakan untuk seminar proposal, sidang skripsi, tugas kuliah, laporan penelitian, maupun kebutuhan presentasi lainnya.
+        </p>
+        <p style="font-weight: bold; color: var(--dark-pink);">
+            Pilih template favorit Anda dan mulai presentasi dengan percaya diri! 🚀🌷
+        </p>
+    </header>
+
+    <!-- KATALOG PRODUK -->
+    <main class="catalog">
+        <h2>🌸 Katalog Template PPT Estetik 🌸</h2>
+        <div class="grid">
+            
+            <!-- Template 1 -->
+            <div class="card">
+                <div class="card-img">Template Seminar Proposal</div>
+                <div class="card-body">
+                    <div class="card-title">PPT Sempro Pastel Elegan</div>
+                    <div class="card-price">Rp 25.000</div>
+                    <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="order-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Template 2 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #cbd5e1; color: #475569;">Template Skripsi</div>
+                <div class="card-body">
+                    <div class="card-title">PPT Sidang Skripsi Minimalis</div>
+                    <div class="card-price">Rp 30.000</div>
+                    <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="order-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Template 3 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #ffcad4; color: #b56576;">Template Tugas Kuliah</div>
+                <div class="card-body">
+                    <div class="card-title">PPT Tugas Kuliah Cute/Aesthetic</div>
+                    <div class="card-price">Rp 20.000</div>
+                    <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="order-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Indah's Joki - Joki Semua Tugas. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK LOGIN/LOGOUT SIMULASI -->
+    <script>
+        // Cek status login saat halaman dibuka
+        let isLoggedIn = false;
+
+        function toggleAuth() {
+            const authBtn = document.getElementById('authBtn');
+            const welcomeText = document.getElementById('welcomeText');
+
+            if (!isLoggedIn) {
+                // Proses Login
+                let username = prompt("Masukkan nama kamu untuk login:");
+                if (username) {
+                    isLoggedIn = true;
+                    authBtn.innerText = "Logout";
+                    authBtn.style.backgroundColor = "#6c757d"; // Ubah tombol jadi abu-abu saat logout
+                    welcomeText.innerText = `✨ Halo ${username}, Selamat Datang di Indah's Joki Web ✨`;
+                    alert(`Selamat datang, ${username}! Kamu berhasil login.`);
+                }
+            } else {
+                // Proses Logout
+                isLoggedIn = false;
+                authBtn.innerText = "Login";
+                authBtn.style.backgroundColor = "#e5989b";
+                welcomeText.innerText = "✨ Selamat Datang di Indah's Joki Web ✨";
+                alert("Kamu telah keluar (Logout).");
+            }
+        }
+    </script>
+</body>
+</html>
+" target="_blank" class="order-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Template 3 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #ffcad4; color: #b56576;">Template Tugas Kuliah</div>
+                <div class="card-body">
+                    <div class="card-title">PPT Tugas Kuliah Cute/Aesthetic</div>
+                    <div class="card-price">Rp 20.000</div>
+                    <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="order-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Indah's Joki - Joki Semua Tugas. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK LOGIN/LOGOUT SIMULASI -->
+    <script>
+        // Cek status login saat halaman dibuka
+        let isLoggedIn = false;
+
+        function toggleAuth() {
+            const authBtn = document.getElementById('authBtn');
+            const welcomeText = document.getElementById('welcomeText');
+
+            if (!isLoggedIn) {
+                // Proses Login
+                let username = prompt("Masukkan nama kamu untuk login:");
+                if (username) {
+                    isLoggedIn = true;
+                    authBtn.innerText = "Logout";
+                    authBtn.style.backgroundColor = "#6c757d"; // Ubah tombol jadi abu-abu saat logout
+                    welcomeText.innerText = `✨ Halo ${username}, Selamat Datang di Indah's Joki Web ✨`;
+                    alert(`Selamat datang, ${username}! Kamu berhasil login.`);
+                }
+            } else {
+                // Proses Logout
+                isLoggedIn = false;
+                authBtn.innerText = "Login";
+                authBtn.style.backgroundColor = "#e5989b";
+                welcomeText.innerText = "✨ Selamat Datang di Indah's Joki Web ✨";
+                alert("Kamu telah keluar (Logout).");
+            }
+        }
+    </script>
+</body>
+</html>
